@@ -49,6 +49,11 @@ class MovieTest {
         .hasMessageContaining("rating");
   }
 
+  @Test void nullDescriptionBecomesEmpty() {
+    Movie movie = new Movie("Aladdin", Rating.G, null, LocalDate.of(1992, 11, 25));
+    assertThat(movie.description()).isEmpty();
+  }
+
   @Test void ordersByTitleIgnoringCase() {
     Movie a = new Movie("aladdin", Rating.G, "", LocalDate.of(1992, 11, 25));
     Movie b = new Movie("Beauty and the Beast", Rating.G, "", LocalDate.of(1991, 11, 22));

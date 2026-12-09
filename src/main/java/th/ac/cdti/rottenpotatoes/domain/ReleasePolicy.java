@@ -29,7 +29,7 @@ public final class ReleasePolicy {
   
   public static boolean requiresRating(LocalDate releaseDate) {
     Objects.requireNonNull(releaseDate, "releaseDate");
-    return false; // stub
+    return !releaseDate.isBefore(MPAA_START);
   }
 
   /**
@@ -43,6 +43,6 @@ public final class ReleasePolicy {
    */
   public static boolean isAllowed(LocalDate releaseDate, Rating rating) {
     Objects.requireNonNull(releaseDate, "releaseDate");
-    return false; // stub
+    return rating != null || !requiresRating(releaseDate);
   }
 }

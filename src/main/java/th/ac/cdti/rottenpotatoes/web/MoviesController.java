@@ -6,14 +6,13 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import th.ac.cdti.rottenpotatoes.domain.Rating;
 import th.ac.cdti.rottenpotatoes.persistence.StoredMovie;
 import th.ac.cdti.rottenpotatoes.service.MovieService;
-
-import org.springframework.web.bind.annotation.PathVariable;
-import th.ac.cdti.rottenpotatoes.domain.Rating;
 
 /** Web layer for the movie catalog: lists movies and handles the "new movie" form. */
 @Controller
@@ -55,12 +54,14 @@ public class MoviesController {
     redirect.addFlashAttribute("notice", "Movie '%s' was added.".formatted(saved.movie().title()));
     return "redirect:/movies";
   }
+
   /** The rating choices that the form page lists in its select box. */
   @ModelAttribute("ratings")
   public Rating[] ratings() {
     return Rating.values();
   }
-   /** Shows one movie; an unknown id is a MovieNotFoundException from the service. */
+
+  /** Shows one movie; an unknown id is a MovieNotFoundException from the service. */
   @GetMapping("/{id}")
   public String show(@PathVariable long id, Model model) {
     model.addAttribute("movie", movies.get(id));
